@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BeeFreer by First Serve Tennis — Email Builder</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28">
+        <defs>
+          <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#ffd54a"/>
+            <stop offset="1" stop-color="#f5a623"/>
+          </linearGradient>
+        </defs>
+        <circle cx="16" cy="16" r="15" fill="url(#bg)"/>
+        <path d="M9 11h7a4 4 0 0 1 0 8H9zM9 15h7a4 4 0 0 1 0 8H9z" fill="#1f2937"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <div class="brand-title">BeeFreer</div>
+      <div class="brand-sub">by First Serve Tennis</div>
+    </div>
+  </div>
+
+  <div class="title-wrap">
+    <input id="emailName" class="title-input" value="Untitled email" aria-label="Email name" />
+  </div>
+
+  <div class="topbar-actions">
+    <button id="btnUndo" class="iconbtn" title="Undo (Ctrl+Z)">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 5V1L5 8l7 7v-4c3.31 0 6 2.69 6 6h2c0-4.42-3.58-8-8-8z"/></svg>
+    </button>
+    <button id="btnRedo" class="iconbtn" title="Redo (Ctrl+Y)">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 5V1l7 7-7 7v-4c-3.31 0-6 2.69-6 6H4c0-4.42 3.58-8 8-8z"/></svg>
+    </button>
+    <span class="divider"></span>
+    <div class="view-toggle" role="group" aria-label="Preview device">
+      <button id="btnDesktop" class="vt active" title="Desktop">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M21 3H3a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h7v2H7v2h10v-2h-3v-2h7a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 13H3V5h18v11z"/></svg>
+      </button>
+      <button id="btnMobile" class="vt" title="Mobile">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M17 1H7a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V4a3 3 0 0 0-3-3zm-5 21a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm6-5H6V4h12v13z"/></svg>
+      </button>
+    </div>
+    <span class="divider"></span>
+    <button id="btnPreview" class="btn">Preview</button>
+    <button id="btnTemplates" class="btn">Templates</button>
+    <button id="btnSave" class="btn">Save</button>
+    <button id="btnLoad" class="btn">Open</button>
+    <button id="btnNew" class="btn">New</button>
+    <button id="btnExport" class="btn primary">Export HTML</button>
+  </div>
+</header>
+
+<main class="workspace">
+
+  <aside class="sidebar">
+    <div class="tabs">
+      <button class="tab active" data-tab="content">Content</button>
+      <button class="tab" data-tab="rows">Rows</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <section class="tabpanel" data-panel="content">
+      <h4 class="panel-h">Drag content into the email</h4>
+      <div class="palette" id="contentPalette">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <section class="tabpanel hidden" data-panel="rows">
+      <h4 class="panel-h">Drag a structure into the email</h4>
+      <div class="palette rows" id="rowsPalette">
+        <!-- populated by JS -->
+      </div>
+    </section>
+
+    <section class="tabpanel hidden" data-panel="settings">
+      <h4 class="panel-h">General</h4>
+      <div class="props" id="generalSettings">
+        <!-- populated by JS -->
+      </div>
+    </section>
+  </aside>
+
+  <section class="canvas-wrap" id="canvasWrap">
+    <div class="canvas-bg">
+      <div class="canvas" id="canvas">
+        <!-- email rows render here -->
+      </div>
+      <div class="canvas-hint" id="canvasHint">Drag a row from the <b>Rows</b> tab to start building your email</div>
+    </div>
+  </section>
+
+  <aside class="props-panel" id="propsPanel">
+    <div class="props-header">
+      <h4 id="propsTitle">Settings</h4>
+      <button id="propsClose" class="iconbtn small" title="Close">&times;</button>
+    </div>
+    <div class="props" id="propsBody">
+      <p class="muted">Select a block to edit its properties.</p>
+    </div>
+  </aside>
+
+</main>
+
+<!-- Modals -->
+<div class="modal hidden" id="modalExport" role="dialog" aria-modal="true">
+  <div class="modal-card large">
+    <div class="modal-head">
+      <h3>Export HTML</h3>
+      <button class="iconbtn" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="export-actions">
+        <button id="copyHtml" class="btn">Copy to clipboard</button>
+        <button id="downloadHtml" class="btn primary">Download .html</button>
+      </div>
+      <textarea id="exportArea" spellcheck="false"></textarea>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalPreview" role="dialog" aria-modal="true">
+  <div class="modal-card xl">
+    <div class="modal-head">
+      <h3>Preview</h3>
+      <div class="view-toggle inverse" role="group">
+        <button id="previewDesktop" class="vt active">Desktop</button>
+        <button id="previewMobile" class="vt">Mobile</button>
+      </div>
+      <button class="iconbtn" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body preview-body">
+      <iframe id="previewFrame" title="Email preview"></iframe>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalTemplates" role="dialog" aria-modal="true">
+  <div class="modal-card large">
+    <div class="modal-head">
+      <h3>Choose a template</h3>
+      <button class="iconbtn" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="templates-grid" id="templatesGrid"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalLoad" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Saved emails</h3>
+      <button class="iconbtn" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <ul id="savedList" class="saved-list"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalImage" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3>Choose image</h3>
+      <button class="iconbtn" data-close-modal>&times;</button>
+    </div>
+    <div class="modal-body">
+      <label class="field">
+        <span>Image URL</span>
+        <input id="imgUrl" type="url" placeholder="https://example.com/photo.jpg" />
+      </label>
+      <div class="or">— or —</div>
+      <label class="field">
+        <span>Upload from your device (embeds as base64)</span>
+        <input id="imgFile" type="file" accept="image/*" />
+      </label>
+      <div class="modal-foot">
+        <button id="imgConfirm" class="btn primary">Use image</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="templates.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
